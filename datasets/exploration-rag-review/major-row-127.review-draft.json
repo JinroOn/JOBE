@@ -1,10 +1,10 @@
 {
   "schemaVersion": "EXPLORATION_RAG_REVIEW_DRAFT_V1",
-  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M127_20261123_LEARNING_V3",
+  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M127_20261204_LAB_V4",
   "status": "PENDING_HUMAN_REVIEW",
   "scope": "DEV",
-  "preparedBy": "Claude",
-  "preparedAt": "2026-11-23",
+  "preparedBy": "Codex",
+  "preparedAt": "2026-12-04",
   "reviewerId": null,
   "reviewedAt": null,
   "bindingManifest": null,
@@ -22,10 +22,10 @@
     },
     {
       "chunkType": "major_overview",
-      "text": "포항공대 반도체공학과 학부 교육과정에는 반도체 소자I, 반도체 전자회로I와 반도체집적공정개론이 있다. 고려대 반도체공학과는 소자·설계·제조를 연결하는 교과 구성을 소개한다.",
+      "text": "포항공대 반도체공학과의 2024년 2학기 반도체집적공정개론 II에서는 학생들이 소자 배치를 설계하고 컴퓨터 시뮬레이션으로 소자의 성능을 예측한다. 이 과목에서는 학생들이 CMOS 인버터를 제작해 시험하고, 시뮬레이션과 실제 측정 결과를 비교한다. 포항공대의 2025년 학부생 분석장비 실습에서는 학생들이 반도체 소자의 전기적 특성을 측정하고 측정값을 분석했다.",
       "sourceIds": [
-        "m127-university",
-        "m127-extra"
+        "m127-postech-semi208",
+        "m127-postech-measurement"
       ]
     }
   ],
@@ -41,24 +41,24 @@
       "accessedAt": "2026-11-23"
     },
     {
-      "sourceId": "m127-university",
+      "sourceId": "m127-postech-semi208",
       "publisher": "포항공과대학교",
-      "title": "2026 반도체공학과 학부 교육과정",
-      "url": "https://postech.ac.kr/_res/postech/kor/etc/1.%20UG%202026%20curriculum%20v.2.0_20260522.pdf",
-      "supports": "반도체 소자I·반도체 전자회로I·반도체집적공정개론",
-      "limitation": "해당 대학의 학부 교과 사례다.",
+      "title": "2024학년도 2학기 반도체집적공정개론 II(SEMI208) 강의계획서",
+      "url": "https://plms.postech.ac.kr/local/ubion/course/syllabusV.php?id=11663",
+      "supports": "교과목 개요·교육 목표와 주차별 실습에 나타난 소자 배치, 컴퓨터 시뮬레이션, CMOS 인버터 제작·시험, 시뮬레이션과 측정 결과 비교",
+      "limitation": "포항공대 2024년 2학기 해당 교과의 계획이다. 다른 대학이나 학기의 교육 계획과 이수 요건을 대표하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     },
     {
-      "sourceId": "m127-extra",
-      "publisher": "고려대학교 반도체공학과",
-      "title": "교육과정 안내",
-      "url": "https://se.korea.ac.kr/sub03/sub03_1.html",
-      "supports": "소자·설계·제조 연계",
-      "limitation": "해당 대학의 학부 교과 사례다.",
+      "sourceId": "m127-postech-measurement",
+      "publisher": "포항공과대학교 반도체공학과 Chalcogenide Semiconductor Lab",
+      "title": "반도체공학과 학부생 대상 반도체 분석장비 교육 수업 진행",
+      "url": "https://cslab.postech.ac.kr/News/?bmode=view&idx=166515526",
+      "supports": "학부생이 실제 소자의 전기적 특성을 측정한 뒤 데이터를 분석하고 토의한 사례",
+      "limitation": "2025년 게시된 해당 실습 사례다. 모든 학생의 필수 활동이라는 단정을 지원하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     }
   ],
   "excludedClaims": [

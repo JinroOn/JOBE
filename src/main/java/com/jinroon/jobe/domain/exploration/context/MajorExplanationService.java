@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class MajorExplanationService {
     private static final String PURPOSE = "EXPLANATION";
     // 최신 순서. 프롬프트 버전이 바뀌기 전에 저장된 설명을 찾는다.
-    private static final List<String> PREVIOUS_SUFFIXES = List.of("-v11", "-v10", "-v9", "-v8", "-v7", "-v6", "-v5");
+    private static final List<String> PREVIOUS_SUFFIXES = List.of("-v12", "-v11", "-v10", "-v9", "-v8", "-v7", "-v6", "-v5");
     // Previous releases stored AI model output HTTP 422 errors as INVALID_REQUEST.
     private static final Set<String> RETRYABLE_FAILURES = Set.of("OUTPUT_INVALID", "INVALID_REQUEST");
     private final ResultContextService contexts;
@@ -123,8 +123,8 @@ public class MajorExplanationService {
                                  String mutation, JsonNode request) {
         var stored = jobs.completedModel(user, context.contextId(), PURPOSE, mutation);
         if (stored == null) return status(majorCode, "UNAVAILABLE");
-        if (available() && !ExplorationAiContract.EXPLANATION_PROMPT_VERSION.equals(stored.path("promptVersion").asText())) {
-            return status(majorCode, "NOT_REQUESTED");
+        if (!ExplorationAiContract.EXPLANATION_PROMPT_VERSION.equals(stored.path("promptVersion").asText())) {
+            return status(majorCode, available() ? "NOT_REQUESTED" : "UNAVAILABLE");
         }
         var response = stored.path("response");
         if (!"SUCCEEDED".equals(response.path("status").asText())) return status(majorCode, "INSUFFICIENT_EVIDENCE");
@@ -158,7 +158,7 @@ public class MajorExplanationService {
     }
 
     private String mutation(ResultContextService.LockedInput context) {
-        return legacyMutation(context) + "-v12";
+        return legacyMutation(context) + "-v13";
     }
 
     private String legacyMutation(ResultContextService.LockedInput context) {

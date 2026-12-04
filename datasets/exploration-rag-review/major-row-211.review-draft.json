@@ -1,10 +1,10 @@
 {
   "schemaVersion": "EXPLORATION_RAG_REVIEW_DRAFT_V1",
-  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M211_20261120",
+  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M211_20261204_FOUNDATIONS_V2",
   "status": "PENDING_HUMAN_REVIEW",
   "scope": "DEV",
   "preparedBy": "Codex",
-  "preparedAt": "2026-11-20",
+  "preparedAt": "2026-12-04",
   "reviewerId": null,
   "reviewedAt": null,
   "bindingManifest": null,
@@ -22,7 +22,7 @@
     },
     {
       "chunkType": "major_overview",
-      "text": "조선대 안내는 치의예과의 교양·기초치의학과 치의학과의 심화·임상 단계를 구분하고, 예과 과목으로 치의학입문과 치의학연구방법론을 제시한다. 연세대 입학가이드 역시 예과와 치의학과 단계의 차이를 설명한다.",
+      "text": "조선대 치의예과 안내의 구강생화학 및 실습은 입안의 단단한 조직과 부드러운 조직이 어떻게 형성되고 대사하는지 공부하고, 이를 바탕으로 구강 질환이 생기는 과정을 이해하는 것을 목표로 한다. 원광대 치과대학의 2022년 리서치 데이에서는 치의예과 2학년 학생들이 학술행사에서 발표했다.",
       "sourceIds": [
         "m211-university",
         "m211-extra"
@@ -45,20 +45,20 @@
       "publisher": "조선대학교 치과대학",
       "title": "치의예과 전공 안내",
       "url": "https://dentistry.chosun.ac.kr/sites/dentistry/down/009_2024_dentistry_dentistry.pdf",
-      "supports": "예과와 치의학과의 구분, 치의학입문·치의학연구방법론",
-      "limitation": "해당 대학의 학부 교과 사례다.",
+      "supports": "전공과목 소개에 명시된 구강생화학 및 실습의 교육 목표인 구강 조직의 형성·대사와 구강 질환 발생 기전 이해",
+      "limitation": "조선대 2024학년도 전공 안내의 사례다. 환자 진료나 타 대학의 필수 이수 요건을 뜻하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     },
     {
       "sourceId": "m211-extra",
-      "publisher": "연세대학교 치과대학",
-      "title": "입학가이드",
-      "url": "https://dentistry.yonsei.ac.kr/dentistry/admission/college/guide.do",
-      "supports": "치의예과 이후 치의학과 학습 사례",
-      "limitation": "해당 대학의 학부 교과 사례다.",
+      "publisher": "원광대학교 치과대학",
+      "title": "2022년 제9회 치과대학 리서치 데이",
+      "url": "https://dentistry.wku.ac.kr/?page_id=3882",
+      "supports": "2022년 리서치 데이 학술행사에서 치의예과 2학년 학생들이 현장 발표한 사례",
+      "limitation": "해당 연도의 학술행사 사례이며 정규 필수 수업을 뜻하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     }
   ],
   "excludedClaims": [

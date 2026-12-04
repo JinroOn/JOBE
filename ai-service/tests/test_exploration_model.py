@@ -104,8 +104,7 @@ def test_major_explanation_uses_bound_facts_and_reports_failed_condition(setting
     output = model.generate(value, facts)
     connection = {'questionId': 'ACT-DES-02' if outcome == 'second-answer' else 'ACT-DES-01',
                   'referenceKeys': [REF],
-                  'connection': '직접 설계하는 활동에 보인 관심은 전공의 설계 활동을 살펴볼 단서예요. '
-                                '직접 계획해 보는 일이 두 내용과 연결돼요. '
+                  'connection': '문항의 “직접 설계하는 활동”에서 출발해 전공 자료에 나온 “설계 활동”도 살펴보세요. '
                                 '전공 자료에는 “전공에서는 설계 활동을 진행한다.”라고 나와요.'}
     assert output['status'] == ('SUCCEEDED' if draft else 'DECLINED')
     assert output['result'] == ({'targetName': 'TEST', 'connections': [connection]} if draft else None)
@@ -132,7 +131,7 @@ def test_major_explanation_uses_bound_facts_and_reports_failed_condition(setting
     assert 'For a single response' in chat.messages[0].content
     assert 'Use each answerChoice at most once' in chat.messages[0].content
     assert chat.settings['timeout'] == 12
-    assert model.metadata['promptVersion'] == 'EXPLORATION_MAJOR_EXPLANATION_V1_12'
+    assert model.metadata['promptVersion'] == 'EXPLORATION_MAJOR_EXPLANATION_V1_13'
 
 
 @pytest.mark.parametrize('first_failure', ['parse', 'excerpt', 'transport-on-retry'])
@@ -242,6 +241,25 @@ def explanation_with(question, facts_text, **draft):
     return value, facts, FakeChat({'targetName': 'TEST', 'connections': [connection]})
 
 
+@pytest.mark.parametrize('unverified_claim', [
+    '이 수업은 매주 두 시간씩 진행돼요.',
+    '요리에서 재료를 손질하는 일이 설계 활동의 공통점이에요.',
+])
+def test_explanation_does_not_publish_unverified_draft_prose(settings, unverified_claim):
+    value, facts, chat = explanation_with(
+        '직접 설계하는 활동에 관심이 있다.', '전공에서는 설계 활동을 진행한다.',
+        responseTopic='직접 설계하는 활동', majorTopic='설계 활동',
+        reason=f'직접 설계하는 활동에 보인 관심은 전공의 설계 활동을 살펴볼 단서예요. {unverified_claim}',
+    )
+    result = ExplorationModel(chat).generate(value, facts)
+    assert result['status'] == 'SUCCEEDED'
+    assert result['result']['connections'] == [{
+        'questionId': 'ACT-DES-01', 'referenceKeys': [REF],
+        'connection': '문항의 “직접 설계하는 활동”에서 출발해 전공 자료에 나온 “설계 활동”도 살펴보세요. '
+                      '전공 자료에는 “전공에서는 설계 활동을 진행한다.”라고 나와요.',
+    }]
+
+
 @pytest.mark.parametrize(('text', 'major_topic', 'reason_topic'), [
     (BUSINESS, '사람, 예산과 운영 방식 관리', '사람, 예산과 운영 방식 관리'),
     (LIFE, '생명체의 구성과 기능을 탐구한다.', '생명체의 구성과 기능을 탐구하는 일'),
@@ -336,7 +354,7 @@ def test_response_topic_may_only_lose_trailing_words(settings, response_topic, s
         reason='생명 현상과 건강 문제의 원인 탐구에 보인 관심은 생명체의 구성과 기능을 살펴볼 단서예요. 생명체를 여러 수준에서 들여다보는 점이 연결돼요.')
     if succeeds:
         connection = ExplorationModel(chat).generate(value, facts)['result']['connections'][0]['connection']
-        assert connection.startswith('생명 현상과 건강 문제의 원인 탐구에 보인 관심은')
+        assert connection.startswith('문항의 “생명 현상과 건강 문제의 원인”에서 출발해')
     else:
         with pytest.raises(ModelFault):
             ExplorationModel(chat).generate(value, facts)

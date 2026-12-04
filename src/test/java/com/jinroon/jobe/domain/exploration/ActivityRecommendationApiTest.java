@@ -2,7 +2,10 @@ package com.jinroon.jobe.domain.exploration;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.clearInvocations;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mockingDetails;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -18,6 +21,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 import com.jinroon.jobe.domain.exploration.activity.ActivityRecommendationService;
 
 /** All positive approvals here are synthetic rows in an isolated test DB, never real content approval. */
@@ -27,6 +33,7 @@ class ActivityRecommendationApiTest extends CompletedExplorationTestSupport {
     @Autowired CatalogReviewService reviewService;
     @Autowired PostResultSupportService support;
     @Autowired ActivityRecommendationService recommendations;
+    @Autowired PlatformTransactionManager transactions;
     @MockitoSpyBean JdbcTemplate recommendationJdbc;
     private static final String VERSION="TEST_ACTIVITY_RECOMMENDATION_V1";
     private final Set<Long> createdCatalogs=Collections.synchronizedSet(new HashSet<>());
@@ -116,6 +123,37 @@ class ActivityRecommendationApiTest extends CompletedExplorationTestSupport {
         var resultById = response(get("/api/exploration/v1/results/" + resultId).header("Authorization", owner), 200);
         assertReadQueryCounts();
         assertThat(resultById).isEqualTo(result);
+    }
+
+    @Test void rejectsCatalogChangedBetweenReadsUnderReadCommitted() throws Exception {
+        long result = completedResult(true);
+        load(item("A", major(result, 0)));
+        approveAll();
+        long catalog = catalogId();
+        assertThat(activities(result, 200).path("nextActivities")).hasSize(1);
+
+        var writer = new TransactionTemplate(transactions);
+        writer.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        doAnswer(call -> {
+            var original = call.callRealMethod();
+            writer.executeWithoutResult(status -> assertThat(jdbc.update(
+                    "UPDATE exploration_activity_catalog SET payload_json=JSON_SET(payload_json, '$.fixtureChanged', true) WHERE id=?",
+                    catalog)).isEqualTo(1));
+            return original;
+        }).when(recommendationJdbc).queryForList(
+                argThat(sql -> sql != null && sql.contains("AS body_fingerprint")), eq(VERSION));
+
+        var reader = new TransactionTemplate(transactions);
+        reader.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+        reader.setReadOnly(true);
+        reader.executeWithoutResult(status -> {
+            assertThatCode(() -> assertThat(activities(result, 503).path("code").asText())
+                    .isEqualTo("CATALOG_INTEGRITY_ERROR")).doesNotThrowAnyException();
+            status.setRollbackOnly();
+        });
+        assertThat(jdbc.queryForObject(
+                "SELECT JSON_CONTAINS_PATH(payload_json, 'one', '$.fixtureChanged') FROM exploration_activity_catalog WHERE id=?",
+                Integer.class, catalog)).isEqualTo(1);
     }
 
     private void assertReadQueryCounts() {
