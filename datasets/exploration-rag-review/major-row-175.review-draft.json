@@ -1,10 +1,10 @@
 {
   "schemaVersion": "EXPLORATION_RAG_REVIEW_DRAFT_V1",
-  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M175_20261120_SCOPE_V2",
+  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M175_20261204_SHIP_V4",
   "status": "PENDING_HUMAN_REVIEW",
   "scope": "DEV",
   "preparedBy": "Codex",
-  "preparedAt": "2026-11-20",
+  "preparedAt": "2026-12-04",
   "reviewerId": null,
   "reviewedAt": null,
   "bindingManifest": null,
@@ -22,10 +22,9 @@
     },
     {
       "chunkType": "major_overview",
-      "text": "부산대 해양학과는 물리·화학·생물·지질해양학과 해양조사및실습을 소개한다. 영문·국문 학과 안내에서 현장 관측, 원격탐사와 수치모형을 연구 방법으로 제시한다.",
+      "text": "부산대 해양학과의 해양조사 및 실습에서 학생들은 교육 실습선을 타고 바닷물을 채취한 뒤 채취한 물을 대상으로 분석 실험을 한다.",
       "sourceIds": [
-        "m175-university",
-        "m175-extra"
+        "m175-learning-20261204"
       ]
     }
   ],
@@ -41,24 +40,14 @@
       "accessedAt": "2026-11-20"
     },
     {
-      "sourceId": "m175-university",
+      "sourceId": "m175-learning-20261204",
       "publisher": "부산대학교 해양학과",
-      "title": "펜토미노 교육과정",
-      "url": "https://ocean.pusan.ac.kr/bbs/ocean/2877/925123/download.do",
-      "supports": "해양학 심화와 현장관측·원격탐사·자료분석",
-      "limitation": "해당 대학의 학부 교과 사례다.",
+      "title": "해양학과 소개 자료 · 해양조사 및 실습",
+      "url": "https://pnu-lseb.pusan.ac.kr/sites/ocean/download/2024%20%EC%9E%90%EC%97%B0%EB%8C%80%20%ED%95%99%EA%B3%BC%EB%B3%84%20%ED%99%8D%EB%B3%B4-%ED%95%B4%EC%96%91%ED%95%99%EA%B3%BC_opt.pdf#page=15",
+      "supports": "해양조사 및 실습의 교육 실습선 승선, 바닷물 채취 및 분석 실험",
+      "limitation": "부산대 학부 실습 사례다. 모든 대학의 실습 장비나 조사 절차에 적용하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
-    },
-    {
-      "sourceId": "m175-extra",
-      "publisher": "부산대학교 해양학과",
-      "title": "해양학과 소개 자료",
-      "url": "https://ocean.pusan.ac.kr/bbs/ocean/2879/869333/download.do",
-      "supports": "물리·화학·생물·지질해양학과 연구 방법",
-      "limitation": "해당 대학의 학부 교과 사례다.",
-      "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     }
   ],
   "excludedClaims": [

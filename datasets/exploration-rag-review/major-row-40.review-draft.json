@@ -1,10 +1,10 @@
 {
   "schemaVersion": "EXPLORATION_RAG_REVIEW_DRAFT_V1",
-  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M40_20261119",
+  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M40_20261204_DATA_V4",
   "status": "PENDING_HUMAN_REVIEW",
   "scope": "DEV",
   "preparedBy": "Codex",
-  "preparedAt": "2026-11-19",
+  "preparedAt": "2026-12-04",
   "reviewerId": null,
   "reviewedAt": null,
   "bindingManifest": null,
@@ -22,10 +22,10 @@
     },
     {
       "chunkType": "major_overview",
-      "text": "연세대학교 경제학과 학부 교과과정에는 미시경제학과 계량경제학, 응용거시경제학이 제시된다. 서울대학교 경제학부의 학사과정 안내에도 거시경제이론과 국제금융론 등이 나온다. 각 대학의 학부 과목 사례이며 대학별 과목과 이수 요건은 달라질 수 있다.",
+      "text": "동덕여대 경제학과의 계량경제학에서는 실제 경제 자료를 처리하고 회귀분석 결과를 해석하는 법을 배운다. 국민대 경제학과의 계량경제학세미나에서는 학생들이 경제 자료를 추출하고 분석 방법을 골라 결과를 보고서로 정리한다.",
       "sourceIds": [
-        "YONSEI_ECON",
-        "SNU_ECON"
+        "m40-learning-20261204",
+        "m40-kookmin-seminar"
       ]
     }
   ],
@@ -41,24 +41,24 @@
       "accessedAt": "2026-11-19"
     },
     {
-      "sourceId": "YONSEI_ECON",
-      "publisher": "연세대학교 경제학과",
-      "title": "학부 교과과정",
-      "url": "https://econ.yonsei.ac.kr/econ/course/curriculum01.do",
+      "sourceId": "m40-learning-20261204",
+      "publisher": "동덕여자대학교 경제학과",
+      "title": "계량경제학 교과목 해설",
+      "url": "https://economy.dongduk.ac.kr/myboard/sub1_4/23207",
+      "supports": "실제 경제 데이터 처리와 회귀분석 결과 해석, 컴퓨터 실습",
+      "limitation": "동덕여대 해당 교과 사례다. 다른 대학의 수강 요건이나 실습 구성을 대표하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "supports": "공식 과목 목록과 설명에서 미시경제학, 응용거시경제학, 계량경제학을 대조했다.",
-      "limitation": "연세대학교의 공식 목록 사례다. 현재 학기 개설 여부를 확정하지 않는다.",
-      "accessedAt": "2026-11-19"
+      "accessedAt": "2026-12-04"
     },
     {
-      "sourceId": "SNU_ECON",
-      "publisher": "서울대학교 경제학부",
-      "title": "학사과정 선이수 교과목 지정 안내",
-      "url": "https://econ.snu.ac.kr/announcement/notice?bbsidx=8428&bm=v",
+      "sourceId": "m40-kookmin-seminar",
+      "publisher": "국민대학교 경제학과",
+      "title": "학부 교과과정 · 계량경제학세미나",
+      "url": "https://kyungsang.kookmin.ac.kr/economy/curriculum",
+      "supports": "실제 경제 자료 추출·계량 방법 선택·보고서 작성",
+      "limitation": "국민대 해당 세미나 사례다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "supports": "거시경제이론과 국제금융론 등의 과목이 제시된다.",
-      "limitation": "2025-12-31에 게시된 서울대학교의 교과목 안내다.",
-      "accessedAt": "2026-11-19"
+      "accessedAt": "2026-12-04"
     }
   ],
   "excludedClaims": [

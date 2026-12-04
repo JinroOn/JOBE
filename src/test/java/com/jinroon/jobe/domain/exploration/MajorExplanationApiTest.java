@@ -108,7 +108,8 @@ class MajorExplanationApiTest extends CompletedExplorationTestSupport {
     @org.junit.jupiter.params.provider.CsvSource({"'',EXPLORATION_MAJOR_EXPLANATION_V1_4", "-v5,EXPLORATION_MAJOR_EXPLANATION_V1_5",
             "-v6,EXPLORATION_MAJOR_EXPLANATION_V1_6", "-v7,EXPLORATION_MAJOR_EXPLANATION_V1_7",
             "-v8,EXPLORATION_MAJOR_EXPLANATION_V1_8", "-v9,EXPLORATION_MAJOR_EXPLANATION_V1_9",
-            "-v10,EXPLORATION_MAJOR_EXPLANATION_V1_10", "-v11,EXPLORATION_MAJOR_EXPLANATION_V1_11"})
+            "-v10,EXPLORATION_MAJOR_EXPLANATION_V1_10", "-v11,EXPLORATION_MAJOR_EXPLANATION_V1_11",
+            "-v12,EXPLORATION_MAJOR_EXPLANATION_V1_12"})
     void ownerCanRegenerateAnExplanationFromThePreviousPrompt(String mutationSuffix, String promptVersion) throws Exception {
         when(availability.explanationAvailableFor(ExplorationRunMode.DEV)).thenReturn(true);
         long resultId = completedResult(Map.of("INT_MED", 100, "INT_HUM", 50));
@@ -130,6 +131,11 @@ class MajorExplanationApiTest extends CompletedExplorationTestSupport {
 
         assertThat(response(get(endpoint).header("Authorization", owner), 200).path("status").asText())
                 .isEqualTo("NOT_REQUESTED");
+        when(availability.explanationAvailableFor(ExplorationRunMode.DEV)).thenReturn(false);
+        var disabled = response(get(endpoint).header("Authorization", owner), 200);
+        assertThat(disabled.path("status").asText()).isEqualTo("UNAVAILABLE");
+        assertThat(disabled.has("connections")).isFalse();
+        when(availability.explanationAvailableFor(ExplorationRunMode.DEV)).thenReturn(true);
         for (int n = 0; n < 2; n++) {
             assertThat(response(post(endpoint).header("Authorization", owner), 202).path("status").asText())
                     .isEqualTo("GENERATING");
@@ -168,7 +174,7 @@ class MajorExplanationApiTest extends CompletedExplorationTestSupport {
         assertThat(response(post(endpoint).header("Authorization", owner), 202).path("status").asText()).isEqualTo("GENERATING");
         assertThat(tasks.explanationCandidates().stream().filter(job -> job.user() == OWNER)
                 .map(OwnedGenerationStore.Candidate::mutation).toList())
-                .containsExactly("major-explanation-" + context.contextId() + "-v12");
+                .containsExactly("major-explanation-" + context.contextId() + "-v13");
     }
 
     @Test

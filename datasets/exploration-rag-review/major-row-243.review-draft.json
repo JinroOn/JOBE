@@ -1,10 +1,10 @@
 {
   "schemaVersion": "EXPLORATION_RAG_REVIEW_DRAFT_V1",
-  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M243_20261120_SCOPE_V2",
+  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M243_20261204_STORYBOARD_V4",
   "status": "PENDING_HUMAN_REVIEW",
   "scope": "DEV",
   "preparedBy": "Codex",
-  "preparedAt": "2026-11-20",
+  "preparedAt": "2026-12-04",
   "reviewerId": null,
   "reviewedAt": null,
   "bindingManifest": null,
@@ -22,10 +22,9 @@
     },
     {
       "chunkType": "major_overview",
-      "text": "한서대 영상애니메이션학과는 스토리보드에서 대본을 화면과 시간으로 시각화하는 과정을 안내한다. 청강문화산업대 교육과정에는 스토리보드 II와 캐릭터 움직임 수업이 있다.",
+      "text": "한서대 영상애니메이션학과의 스토리보드기초에서는 글로 된 대본을 장면별 이미지로 표현하고, 화면의 구도와 연결을 구성하는 법을 배운다. 기초애니메이션에서는 움직임이 표현되는 타이밍을 분석하고 제작에 적용한다.",
       "sourceIds": [
-        "m243-university",
-        "m243-extra"
+        "m243-learning-20261204"
       ]
     }
   ],
@@ -41,24 +40,14 @@
       "accessedAt": "2026-11-20"
     },
     {
-      "sourceId": "m243-university",
+      "sourceId": "m243-learning-20261204",
       "publisher": "한서대학교 영상애니메이션학과",
-      "title": "교과과정",
+      "title": "학부 교과과정 · 스토리보드기초·기초애니메이션",
       "url": "https://ani.hanseo.ac.kr/sub/info.do?m=0402&page=0402&s=dept20",
-      "supports": "스토리보드에서 대본을 화면과 시간으로 시각화하는 과정",
-      "limitation": "한서대 영상애니메이션학과에서 스토리보드를 다루는 교과 사례다.",
+      "supports": "장면 분할, 대본의 시각화, 화면 연결, 움직임의 타이밍 분석과 표현",
+      "limitation": "영상애니메이션학과 사례이며 다른 애니메이션 관련 학과의 도구나 제작 과제를 일반화하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
-    },
-    {
-      "sourceId": "m243-extra",
-      "publisher": "청강문화산업대학교",
-      "title": "2025 교육과정 가이드북",
-      "url": "https://www.ck.ac.kr/wp-content/uploads/2025/04/20250421_133912.pdf",
-      "supports": "스토리보드 II와 캐릭터 움직임 표현",
-      "limitation": "해당 대학의 학부 교과 사례다.",
-      "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     }
   ],
   "excludedClaims": [

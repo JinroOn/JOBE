@@ -23,7 +23,7 @@ from app.llm_options import structured_chat_options
 PROMPT_VERSION='EXPLORATION_MODEL_V1_0'
 CONVERSATION_PROMPT_VERSION='EXPLORATION_CONVERSATION_V1_3'
 PLAN12_PROMPT_VERSION='EXPLORATION_PLAN12_V1_10'
-EXPLANATION_PROMPT_VERSION = 'EXPLORATION_MAJOR_EXPLANATION_V1_12'
+EXPLANATION_PROMPT_VERSION = 'EXPLORATION_MAJOR_EXPLANATION_V1_13'
 
 EXPLANATION_INSTRUCTIONS = (
     ' Write a Korean explanation of why a particular student answer makes a specific major topic worth exploring. '
@@ -60,7 +60,8 @@ EXPLANATION_INSTRUCTIONS = (
     '학교 하나의 사례는 그 학교 사례로 설명하세요. 적성·능력·합격·성공을 판단하지 마세요. '
     '반드시 두 문장으로 작성하고, 두 번째 문장에 구체적인 공통 행동이나 생각의 방식을 설명하세요. '
     '분야명이 비슷하거나 공통점을 한 문장으로 설명할 수 없는 연결은 생략하세요. '
-    'The UI shows the original answer and the server appends the evidence; do not repeat the answer score or quote the entire source in reason. '
+    'The server uses reason to review the selected link and writes the displayed text from the verified topics and evidence. '
+    'Do not repeat the answer score or quote the entire source in reason. '
     'When a signal has allowedEvidenceChoices, use only those choices for that signal. '
     '콘텐츠 전달에 관한 답변과 문학 창작을 연결할 때는 “그중 글로 표현하는 데 관심이 있다면”처럼 글에 한정한 조건을 쓰세요. '
     '숫자나 자료에서 패턴 찾기는 자료를 비교하거나 분석하는 내용과, 배우고 성장하는 방식은 구체적인 교수·학습 내용과 연결하세요. '
@@ -305,11 +306,10 @@ def explains_grounded_connection(reason: str, response_topic: str, major_topic: 
             and not (UNSUPPORTED_IMPORTANCE.search(reason) and not UNSUPPORTED_IMPORTANCE.search(quote)))
 
 
-def explanation_text(reason: str, major_topic: str, quote: str) -> str:
+def explanation_text(response_topic: str, major_topic: str, quote: str) -> str:
+    suggestion = f'문항의 “{response_topic}”에서 출발해 전공 자료에 나온 “{major_topic}”도 살펴보세요.'
     evidence = f' 전공 자료에는 “{quote}”라고 나와요.'
-    if len(reason + evidence) > 400:
-        evidence = f' 전공 자료에서 확인한 내용은 “{major_topic}”예요.'
-    return reason + evidence
+    return suggestion + evidence if len(suggestion + evidence) <= 400 else suggestion
 
 
 class ExplorationModel:
@@ -577,7 +577,7 @@ class ExplorationModel:
             candidates.append((signal['kind'], comparable_topic(major_topic), {
                 'questionId': question_id,
                 'referenceKeys': [reference],
-                'connection': explanation_text(reason, major_topic, quote),
+                'connection': explanation_text(response_topic, major_topic, quote),
             }, only_names_courses(quote)))
         if grounding_failed and not candidates:
             raise ModelFault('MODEL_OUTPUT_INVALID', output_issue=ExplanationOutputIssue.GROUNDING)

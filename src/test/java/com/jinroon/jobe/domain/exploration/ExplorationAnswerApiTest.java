@@ -102,7 +102,11 @@ class ExplorationAnswerApiTest extends ExplorationApiTestSupport {
         assertThat(put(run.id(), iid, owner, "replay-alias", body(5, code, "followup-m"), 200)).isEqualTo(saved);
         JsonNode restored = answer(run.id(), three, 7, 1);
         assertThat(restored.path("branchChanges").path("restoredIssuedIds").size()).isEqualTo(3);
-        assertThat(row(getJson("/" + run.id(), owner, 200), iid).path("effective").asBoolean()).isTrue();
+        JsonNode restoredDetail = getJson("/" + run.id(), owner, 200);
+        assertThat(row(restoredDetail, iid).path("effective").asBoolean()).isTrue();
+        assertThat(row(restoredDetail, iid).path("answerCode").asText()).isEqualTo(code);
+        assertThat(restoredDetail.path("progress").path("answered").asInt()).isEqualTo(4);
+        assertThat(count("exploration_answer_revision", "issued_id=?", iid)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT snapshot_json FROM exploration_issued_question WHERE id=?", String.class, iid)).isEqualTo(snapshot);
         assertThat(jdbc.queryForObject("SELECT ordinal FROM exploration_issued_question WHERE id=?", Integer.class, iid)).isEqualTo(ordinal);
         assertThat(count("exploration_issued_question", "session_id=?", run.id())).isEqualTo(36);
@@ -142,9 +146,13 @@ class ExplorationAnswerApiTest extends ExplorationApiTestSupport {
         assertThat(row(getJson("/" + run.id(), owner, 200), confirmation.path("issuedId").asLong()).path("effective").asBoolean()).isFalse();
         JsonNode restored = put(run.id(), screen.path("issuedId").asLong(), owner, "screen-restore",
                 body(changed.path("revision").asLong(), numericCode(screen, 100), "screen-restore"), 200);
-        JsonNode restoredRow = row(getJson("/" + run.id(), owner, 200), confirmation.path("issuedId").asLong());
+        long confirmationId = confirmation.path("issuedId").asLong();
+        JsonNode restoredDetail = getJson("/" + run.id(), owner, 200);
+        JsonNode restoredRow = row(restoredDetail, confirmationId);
         assertThat(restoredRow.path("effective").asBoolean()).isTrue();
         assertThat(restoredRow.path("answerCode").asText()).isEqualTo(numericCode(confirmation, 0));
+        assertThat(restoredDetail.path("progress").path("answered").asInt()).isEqualTo(39);
+        assertThat(count("exploration_answer_revision", "issued_id=?", confirmationId)).isEqualTo(1);
         assertThat(restored.path("progress").path("remainingMax").asInt()).isEqualTo(3);
         assertThat(count("exploration_issued_question", "session_id=?", run.id())).isEqualTo(39);
     }

@@ -1,10 +1,10 @@
 {
   "schemaVersion": "EXPLORATION_RAG_REVIEW_DRAFT_V1",
-  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M212_20261123_LEARNING_V2",
+  "proposedDatasetVersion": "EXPLORATION_RAG_DEV_REVIEW_M212_20261204_HERB_V3",
   "status": "PENDING_HUMAN_REVIEW",
   "scope": "DEV",
-  "preparedBy": "Claude",
-  "preparedAt": "2026-11-23",
+  "preparedBy": "Codex",
+  "preparedAt": "2026-12-04",
   "reviewerId": null,
   "reviewedAt": null,
   "bindingManifest": null,
@@ -22,7 +22,7 @@
     },
     {
       "chunkType": "major_overview",
-      "text": "동국대 2026 한의예과 총괄표에는 한의학개론Ⅰ이 있다. 대입정보포털의 원광대 한의예과 자료에는 의철학, 의학용어, 한의학의역사와현대사회가 나온다.",
+      "text": "원광대 한의예과의 약용식물학은 약용식물이 어디에서 나고 어떤 형태와 성분을 지니는지 공부한다. 원광대의 본초 감별 교육 프로그램에서는 한의예과를 포함한 참가 학생들이 약재의 생김새와 색, 냄새를 살펴보고 서로 비슷한 약재를 구별했다.",
       "sourceIds": [
         "m212-university",
         "m212-extra"
@@ -42,23 +42,23 @@
     },
     {
       "sourceId": "m212-university",
-      "publisher": "동국대학교 한의과대학",
-      "title": "2026학년도 한의예과 전공교육과정 총괄표",
-      "url": "https://class.dongguk.ac.kr/HOME/orient/sub.htm?hmode=p&nav_code=ori1587953689",
-      "supports": "한의학개론Ⅰ",
+      "publisher": "원광대학교 한의과대학",
+      "title": "한의예과·한의학과 교육과정 해설",
+      "url": "https://kmed.wku.ac.kr/?page_id=507",
+      "supports": "약용식물학에서 다루는 약용식물의 기원과 산지, 성상·성분",
       "limitation": "해당 대학의 학부 교과 사례다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     },
     {
       "sourceId": "m212-extra",
-      "publisher": "대입정보포털 어디가",
-      "title": "원광대 한의예과 학과정보",
-      "url": "https://www.adiga.kr/ucp/cls/uni/classUnivDetail.do?menuId=PCCLSINF2000&ruCd=0009715&searchSyr=2026&unvCd=0000159",
-      "supports": "의철학·의학용어·한의학의역사와현대사회",
-      "limitation": "해당 대학의 학부 교과 사례다.",
+      "publisher": "원광대학교 RISE 앵커사업단",
+      "title": "기초역량 교육과정 본초감별대회 교육프로그램",
+      "url": "https://rise.wku.ac.kr/?p=3228",
+      "supports": "한의예과 등이 참여한 교육 프로그램에서 외형·색·냄새를 비교해 약재를 구별한 활동",
+      "limitation": "특정 교육 프로그램의 실습 사례다. 약재 사용이나 치료 효과에 대한 안내와 예과 필수 이수 요건을 뜻하지 않는다.",
       "verification": "PUBLIC_PAGE_BODY_CHECKED",
-      "accessedAt": "2026-11-20"
+      "accessedAt": "2026-12-04"
     }
   ],
   "excludedClaims": [
