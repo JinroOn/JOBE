@@ -60,3 +60,6 @@ ai-service/*.log
 ai-service/logs/
 
 docs/
+# Gradle 빌드 산출물 (설정 파일 사본에 실제 비밀값이 들어가므로 절대 추적하지 않음)
+build/
+.gradle/
